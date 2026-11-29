@@ -624,6 +624,17 @@
      "post": "P1 Caixa (entradas e saídas)"
     }
    ]
+  },
+  {
+   "arquivo": "banco-imagens/doce_moussemaracuja_1.jpg",
+   "categoria": "doce",
+   "produto": "potes de mousse de maracujá com sementes por cima (prontos pra vender)",
+   "fonte": "images.tcdn.com.br (Google Imagens, 29/11; sem marca visível)",
+   "tamanho": [
+    1181,
+    1181
+   ],
+   "usos": []
   }
  ]
 }
