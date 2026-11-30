@@ -634,7 +634,12 @@
     1181,
     1181
    ],
-   "usos": []
+   "usos": [
+    {
+     "data": "2026-11-30",
+     "post": "P1 onde o ingrediente sai mais barato (tela 1 + miniatura no app)"
+    }
+   ]
   }
  ]
 }
