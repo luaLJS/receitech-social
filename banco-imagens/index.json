@@ -640,6 +640,17 @@
      "post": "P1 onde o ingrediente sai mais barato (tela 1 + miniatura no app)"
     }
    ]
+  },
+  {
+   "arquivo": "banco-imagens/natal_tortaholandesa_1.png",
+   "categoria": "natal",
+   "produto": "torta holandesa inteira (recorte, fundo transparente)",
+   "fonte": "padariapampulha.com.br (Google Imagens, 30/11; sem marca visível)",
+   "tamanho": [
+    924,
+    702
+   ],
+   "usos": []
   }
  ]
 }

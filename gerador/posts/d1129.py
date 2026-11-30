@@ -67,7 +67,85 @@ SLIDES29P1 = [
     ("D29_P1_S2", "29/11 · P1 · tela 2 (leite condensado: onde está mais barato)", p1_s2_29),
 ]
 
+
+# ================= Post 2 · Repasse da maquininha (foto única, 18h) =================
+IMGS["TORTA"] = "natal_tortaholandesa_1.png"
+BLOBS["TORTA"] = os.environ.get("BLOB_TORTA", "/_blob/PENDENTE")
+ALT_TORTA = "Torta holandesa inteira com cobertura de chocolate, biscoitos na lateral e uma cereja em cima"
+# Venda no crédito em 27 de novembro: R$ 120,00; taxa 3,5% = 4,20; entra 115,80; repasse em 30 dias = 27 de dezembro.
+assert round(120 * 0.035, 2) == 4.20 and round(120 - 4.20, 2) == 115.80
+
+
+def venda_screen():
+    back = svg('<path d="M15 5l-7 7 7 7"></path>', 22, DARK, 2.4)
+    dots = svg('<circle cx="12" cy="5" r="1.4"></circle><circle cx="12" cy="12" r="1.4"></circle><circle cx="12" cy="19" r="1.4"></circle>', 22, DARK, 2)
+    clock = svg('<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>', 16, SEC, 2)
+    pen = svg('<path d="M4 20h4L19 9l-4-4L4 16v4z"></path>', 16, "#98A2B3", 2)
+    row = lambda a, b, bold=False: f'<div style="display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; {"font-weight: 700" if bold else ""}"><span style="color: {DARK if bold else SEC}">{a}</span><span>{b}</span></div>'
+    thumb = f'<div style="width: 46px; height: 46px; border-radius: 12px; background: #F3EDE3; display: flex; align-items: center; justify-content: center; flex: none; overflow: hidden"><img src="{U("TORTA")}" alt="Torta holandesa" style="width: 44px; height: auto"></div>'
+    return f'''<div style="width: 390px; height: 844px; background: #FFFFFF; {POP}; color: {DARK}; overflow: hidden; position: relative">
+<div style="height: 54px"></div>
+<div style="padding: 4px 16px 0; display: flex; align-items: center; gap: 10px">{back}<span style="flex: 1; font-size: 18px; font-weight: 600">Encomenda</span>{dots}</div>
+<div style="padding: 16px 20px 0">
+<div style="display: flex; align-items: center; gap: 8px"><span style="padding: 4px 10px; border-radius: 10px; background: #ECFDF3; color: {GREEN}; font-size: 12px; font-weight: 600">Pago</span><span style="display: flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 10px; background: #F2F4F7; color: {SEC}; font-size: 12px; font-weight: 600">{clock}Repasse em 27 de dez</span></div>
+<div style="margin-top: 14px; font-size: 22px; font-weight: 700; letter-spacing: -0.4px">Carla Mendes</div>
+<div style="margin-top: 2px; font-size: 13px; color: {SEC}">Entrega em 24 de dezembro · Retirada</div>
+<div style="margin-top: 16px; display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid {DIV}; border-bottom: 1px solid {DIV}">{thumb}
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">Torta holandesa</span><span style="font-size: 12px; color: {SEC}">1 unidade</span></div><span style="font-size: 15px; font-weight: 500">R$ 120,00</span></div>
+<div style="margin-top: 18px; padding: 14px; border-radius: 14px; background: #F9FAFB; border: 1px solid {DIV}">
+<div style="font-size: 11px; font-weight: 600; letter-spacing: 1.2px; color: #98A2B3">PAGAMENTO RECEBIDO</div>
+<div style="margin-top: 6px; display: flex; justify-content: space-between; font-size: 15px; font-weight: 600"><span>R$ 120,00 · Crédito</span><span style="font-size: 13px; font-weight: 500; color: {SEC}">27/11/2026</span></div>
+<div style="margin-top: 10px; display: flex; gap: 8px; font-size: 13px; line-height: 1.45; color: {DARK}"><span style="flex: none; margin-top: 2px">{clock}</span><span>Repasse em <b>27/12/2026</b>, pelo prazo da sua maquininha. Entra pra você <b>R$ 115,80</b>, sem a taxa de R$ 4,20.</span></div>
+<div style="margin-top: 10px; font-size: 13px; font-weight: 600; color: {BLUE}">A data do repasse está errada? Corrigir ›</div>
+</div>
+<div style="margin-top: 20px; display: flex; align-items: center; justify-content: space-between"><span style="font-size: 17px; font-weight: 700">Pagamento</span>{pen}</div>
+<div style="margin-top: 6px">
+{row("Total dos produtos", "R$ 120,00")}
+{row("Total da venda", "R$ 120,00", True)}
+{row("Já recebido", "R$ 120,00")}
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 14px"><span style="color: {SEC}">Falta receber</span><span style="display: flex; align-items: center; gap: 8px">R$ 0,00<span style="padding: 2px 8px; border-radius: 8px; background: #ECFDF3; color: {GREEN}; font-size: 11px; font-weight: 600">Pago</span></span></div>
+</div>
+</div></div>'''
+
+
+P2T = {
+    "a": ("Vendeu no crédito?", "O Receitech mostra o dia em que o dinheiro entra pra você."),
+    "b": ("Venda no cartão:", "o Receitech mostra quando o dinheiro entra e quanto sobra sem a taxa."),
+    "c": ("O dinheiro do cartão entra quando?", "O Receitech mostra o dia de cada venda."),
+}
+P2SUB = "Você diz o prazo da sua maquininha uma vez. Cada venda no cartão mostra o dia do repasse e o valor sem a taxa."
+
+
+def p2_t6(k):
+    """T6 (ref. Esenciales): título em itálico em cima, celular no centro, recorte de comida encostado no celular; creme."""
+    t1, t2 = P2T[k]
+    inner = f'''<div style="position: absolute; left: 40px; right: 40px; top: 40px; text-align: center; {ITA}; color: {BLUE}; font-size: 40px; line-height: 1.05">{t1}</div>
+<div style="position: absolute; left: 50px; right: 50px; top: {88 if len(t1) < 22 else 132}px; text-align: center; {POP}; color: {NAVY}; font-size: 19px; font-weight: 600; line-height: 1.25; text-wrap: balance">{t2}</div>
+<div style="position: absolute; left: 50%; top: 214px; transform: translateX(-50%)">{phone(venda_screen(), 560)}</div>
+<img src="{U("TORTA")}" alt="{ALT_TORTA}" style="position: absolute; left: 8px; bottom: 26px; width: 200px; height: auto; filter: drop-shadow(0 14px 18px rgba(16,24,40,0.25))">'''
+    return box(CREAM, inner)
+
+
+def p2_t9(k):
+    """T9 (ref. according to my calculations): frase em serifa em cima, celular embaixo cortado; azul-claro."""
+    t1, t2 = P2T[k]
+    inner = f'''<div style="position: absolute; left: 44px; right: 44px; top: 44px; {POP}; font-size: 13px; font-weight: 600; color: {BLUE}">{t1}</div>
+<div style="position: absolute; left: 44px; right: 44px; top: 70px; {SERIF}; color: {NAVY}; font-size: 40px; line-height: 1.06">{t2}</div>
+<div style="position: absolute; left: 50%; top: 262px; transform: translateX(-50%)">{phone(venda_screen(), 600)}</div>
+<img src="{U("TORTA")}" alt="{ALT_TORTA}" style="position: absolute; right: 6px; bottom: 22px; width: 190px; height: auto; filter: drop-shadow(0 14px 18px rgba(16,24,40,0.25))">'''
+    return box(LBLUE, inner)
+
+
+SLIDES29P2 = [
+    ("D30_P2_T6a", "30/11 · P2 · 2.1 (T6, frase a)", lambda: p2_t6("a")),
+    ("D30_P2_T6b", "30/11 · P2 · 2.2 (T6, frase b)", lambda: p2_t6("b")),
+    ("D30_P2_T6c", "30/11 · P2 · 2.3 (T6, frase c)", lambda: p2_t6("c")),
+    ("D30_P2_T9a", "30/11 · P2 · 2.4 (T9, frase a)", lambda: p2_t9("a")),
+]
+
 if __name__ == "__main__":
     if os.environ.get("P1V"):
         emit(SLIDES29P1)
+    if os.environ.get("P2V"):
+        emit(SLIDES29P2)
     print("ok", MODE, OUT)
