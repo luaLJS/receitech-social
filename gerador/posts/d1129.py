@@ -143,9 +143,90 @@ SLIDES29P2 = [
     ("D30_P2_T9a", "30/11 · P2 · 2.4 (T9, frase a)", lambda: p2_t9("a")),
 ]
 
+
+# ================= Post 2, rodada 2 · Ganhos x dinheiro na conta (ponte do Resumo) =================
+# Luana (30/11): "não gostei do post 2, achei ruim" (repasse da maquininha). Tema trocado.
+IMGS["TFOTO"] = "natal_tortaholandesa_1_foto.jpg"
+BLOBS["TFOTO"] = os.environ.get("BLOB_TFOTO", "/_blob/PENDENTE")
+ALT_TFOTO = "Torta holandesa inteira com cobertura de chocolate, biscoitos na lateral e uma cereja em cima"
+# novembro: ganhos 3.000 + sinal 400 - a receber 1.300 - parcelas 300 - ingredientes 200 = dinheiro 1.600
+PONTE = [("Ganhos", 3000, "end"), ("Sinal recebido", 400, "+"), ("A receber", -1300, "-"), ("Parcelas", -300, "-"), ("Ingredientes", -200, "-"), ("Dinheiro", 1600, "end")]
+assert 3000 + 400 - 1300 - 300 - 200 == 1600
+RED2 = "#F04438"
+
+
+def ponte_screen():
+    chevl = svg('<path d="M15 5l-7 7 7 7"></path>', 18, DARK, 2.4)
+    chevr = svg('<path d="M9 5l7 7-7 7"></path>', 18, DARK, 2.4)
+    top, H = 3400, 170  # escala: R$ 3.400 = 170 px
+    y = lambda v: H - v * H / top
+    bars, run = [], 0
+    for name, v, kind in PONTE:
+        if kind == "end":
+            a, b, col = 0, v, BLUE
+            run = v
+        else:
+            a, b = run, run + v
+            run = b
+            col = GREEN if v > 0 else RED2
+        lo, hi = min(a, b), max(a, b)
+        val = (f"R$ {abs(v):,.0f}".replace(",", ".")) if kind == "end" else (("+ " if v > 0 else "− ") + f"R$ {abs(v):,.0f}".replace(",", "."))
+        lab = name.replace(" ", "<br>")
+        bars.append(f'''<div style="position: relative; width: 52px; height: {H}px">
+<div style="position: absolute; left: 6px; right: 6px; top: {y(hi):.0f}px; height: {max(4, (hi - lo) * H / top):.0f}px; border-radius: 6px; background: {col}"></div>
+<div style="position: absolute; left: -6px; right: -6px; top: {y(hi) - 20:.0f}px; text-align: center; font-size: 11px; font-weight: 700; color: {col if kind != "end" else DARK}; white-space: nowrap">{val}</div>
+<div style="position: absolute; left: -14px; right: -14px; top: {H + 8}px; text-align: center; font-size: 10px; line-height: 1.2; font-weight: {700 if kind == "end" else 500}; color: {DARK if kind == "end" else SEC}">{lab}</div></div>''')
+    card = lambda t, v, bg: f'<div style="flex: 1; padding: 12px; border-radius: 14px; background: {bg}"><div style="font-size: 12px; color: {SEC}; line-height: 1.3">{t}</div><div style="margin-top: 4px; font-size: 22px; font-weight: 700; letter-spacing: -0.5px">{v}</div></div>'
+    return f'''<div style="width: 390px; height: 844px; background: #FFFFFF; {POP}; color: {DARK}; overflow: hidden; position: relative">
+<div style="height: 54px"></div>
+<div style="padding: 4px 20px 0; display: flex; gap: 22px; font-size: 17px"><span style="font-weight: 700; border-bottom: 2px solid {DARK}; padding-bottom: 6px">Resumo</span><span style="color: #98A2B3; font-weight: 500">Lucro</span><span style="color: #98A2B3; font-weight: 500">Caixa</span></div>
+<div style="padding: 16px 20px 0">
+<div style="display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 15px; font-weight: 600">{chevl}<span>Novembro</span>{chevr}</div>
+<div style="margin-top: 16px; display: flex; gap: 10px">{card("Ganhos do negócio", "R$ 3.000", LBLUE)}{card("Dinheiro que de fato entrou", "R$ 1.600", "#F2F4F7")}</div>
+<div style="margin-top: 22px; font-size: 18px; font-weight: 700; line-height: 1.25">Por que os dois números são diferentes</div>
+<div style="margin-top: 34px; display: flex; justify-content: space-between; padding: 0 4px; border-bottom: 1px solid {DIV}">{"".join(bars)}</div>
+</div></div>'''
+
+
+P3T = {
+    "a": ("Os ganhos de novembro dizem R$ 3.000. A conta diz R$ 1.600.", "O Receitech mostra, em reais, o que separa um número do outro."),
+    "b": ("Por que o dinheiro na conta não bate com o que o negócio ganhou?", "O Receitech mostra, em reais."),
+    "c": ("Ganhou R$ 3.000 e só entrou R$ 1.600 na conta?", "O Receitech mostra onde está a diferença."),
+}
+
+
+def p3_n10(k):
+    """N10 (ref. 5 subtle ways): azul, serifa grande em cima à esquerda, frase menor alinhada à direita; foto reta pequena no canto + celular."""
+    t1, t2 = P3T[k]
+    inner = f'''<div style="position: absolute; left: 40px; right: 196px; top: 38px; {SERIF}; color: #FFFFFF; font-size: 38px; line-height: 1.05">{t1}</div>
+<img src="{U("TFOTO")}" alt="{ALT_TFOTO}" style="position: absolute; right: 36px; top: 40px; width: 140px; height: 140px; object-fit: cover; border-radius: 16px">
+<div style="position: absolute; left: 150px; right: 36px; top: 206px; text-align: right; {POP}; color: #EBF5FF; font-size: 15px; font-weight: 500; line-height: 1.35">{t2}</div>
+<div style="position: absolute; left: 50%; top: 266px; transform: translateX(-50%)">{phone(ponte_screen(), 700)}</div>'''
+    return box(BLUE, inner)
+
+
+def p3_t9(k):
+    """T9 (ref. according to my calculations): frase em serifa em cima, foto reta pequena ao lado, celular embaixo cortado; céu."""
+    t1, t2 = P3T[k]
+    inner = f'''<div style="position: absolute; left: 40px; right: 200px; top: 40px; {SERIF}; color: {NAVY}; font-size: 36px; line-height: 1.06">{t1}</div>
+<div style="position: absolute; left: 40px; right: 200px; top: 214px; {POP}; color: {NAVY}; font-size: 15px; font-weight: 500; line-height: 1.35">{t2}</div>
+<img src="{U("TFOTO")}" alt="{ALT_TFOTO}" style="position: absolute; right: 36px; top: 44px; width: 150px; height: 150px; object-fit: cover; border-radius: 16px">
+<div style="position: absolute; left: 50%; top: 266px; transform: translateX(-50%)">{phone(ponte_screen(), 700)}</div>'''
+    return box(SKY, inner)
+
+
+SLIDES30P2B = [
+    ("D30_P2_N10a", "30/11 · P2 · 2.5 (N10, frase a)", lambda: p3_n10("a")),
+    ("D30_P2_N10b", "30/11 · P2 · 2.6 (N10, frase b)", lambda: p3_n10("b")),
+    ("D30_P2_N10c", "30/11 · P2 · 2.7 (N10, frase c)", lambda: p3_n10("c")),
+    ("D30_P2_T9b", "30/11 · P2 · 2.8 (T9, frase a)", lambda: p3_t9("a")),
+]
+
 if __name__ == "__main__":
     if os.environ.get("P1V"):
         emit(SLIDES29P1)
     if os.environ.get("P2V"):
         emit(SLIDES29P2)
+    if os.environ.get("P3V"):
+        emit(SLIDES30P2B)
     print("ok", MODE, OUT)
