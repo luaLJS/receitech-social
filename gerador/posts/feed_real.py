@@ -5,6 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 R = "/home/claude/receitech-social/"
 # feed real, do mais novo pro mais antigo (Instagram, status sent no Buffer; 20/11 deu erro e não entrou)
 REAL = [
+    ("09/12 T2", R + "2026-12-02/p1_s1_melhor_mes.jpg"),
     ("30/11 N7", R + "2026-11-30/p1_s1_mais_barato.jpg"),
     ("Reel 26/11", None),
     ("26/11 N6", R + "2026-11-26/p1_s1_caixa.jpg"),
