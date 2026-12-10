@@ -689,6 +689,28 @@
     1240
    ],
    "usos": []
+  },
+  {
+   "arquivo": "banco-imagens/natal_trufas_1.jpg",
+   "categoria": "natal",
+   "produto": "caixa vermelha aberta com 6 trufas de chocolate decoradas (toalha de Natal, pinhas, tampa ao lado)",
+   "fonte": "Instagram lagos_de_gramado (Google Imagens pelo Chrome, 10/12; tampa com selo fica fora do recorte)",
+   "tamanho": [
+    1080,
+    1350
+   ],
+   "usos": []
+  },
+  {
+   "arquivo": "banco-imagens/natal_trufas_1_caixa.jpg",
+   "categoria": "natal",
+   "produto": "recorte de natal_trufas_1 (só a caixa com as 6 trufas, sem a tampa com selo)",
+   "fonte": "derivada de natal_trufas_1.jpg",
+   "tamanho": [
+    860,
+    1100
+   ],
+   "usos": []
   }
  ]
 }
